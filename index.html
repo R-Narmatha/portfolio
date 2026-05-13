@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Narmatha Portfolio</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:black;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:white;
+    }
+
+    /* Navbar */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:1000;
+      background:rgba(0,0,0,0.6);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav-container{
+      max-width:1200px;
+      margin:auto;
+      padding:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:bold;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-links a{
+      color:#d1d5db;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#c084fc;
+    }
+
+    /* Hero */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:120px 40px 60px;
+      background:linear-gradient(to bottom right,#3b0764,black,#312e81);
+    }
+
+    .hero-container{
+      max-width:1200px;
+      width:100%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .tag{
+      color:#c084fc;
+      letter-spacing:5px;
+      margin-bottom:20px;
+      text-transform:uppercase;
+      font-size:14px;
+    }
+
+    .hero h1{
+      font-size:80px;
+      line-height:1.1;
+      margin-bottom:25px;
+    }
+
+    .gradient-text{
+      background:linear-gradient(to right,#c084fc,#ec4899);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:#d1d5db;
+      font-size:22px;
+      line-height:1.8;
+      margin-bottom:40px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 32px;
+      border-radius:18px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn-primary{
+      background:linear-gradient(to right,#a855f7,#ec4899);
+    }
+
+    .btn-primary:hover{
+      transform:scale(1.05);
+    }
+
+    .btn-outline{
+      border:1px solid gray;
+    }
+
+    .btn-outline:hover{
+      background:white;
+      color:black;
+    }
+
+    .profile{
+      display:flex;
+      justify-content:center;
+    }
+
+    .profile img{
+      width:350px;
+      height:350px;
+      object-fit:cover;
+      border-radius:50%;
+      border:5px solid white;
+      box-shadow:0 0 50px rgba(168,85,247,0.5);
+    }
+
+    /* Sections */
+
+    section{
+      padding:100px 40px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:50px;
+      margin-bottom:70px;
+    }
+
+    /* Cards */
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:30px;
+      padding:35px;
+      backdrop-filter:blur(10px);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:35px;
+    }
+
+    .card h3{
+      font-size:28px;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      color:#d1d5db;
+      line-height:1.8;
+    }
+
+    .purple{
+      color:#c084fc;
+    }
+
+    /* Skills */
+
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:20px;
+    }
+
+    .skill-box{
+      padding:15px 30px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.3s;
+    }
+
+    .skill-box:hover{
+      transform:scale(1.1);
+    }
+
+    /* Certifications */
+
+    .certificate-card{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .view-btn{
+      background:linear-gradient(to right,#a855f7,#ec4899);
+      border:none;
+      color:white;
+      padding:14px 24px;
+      border-radius:15px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .view-btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* Contact */
+
+    .contact{
+      background:linear-gradient(to right,#3b0764,black);
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    /* Responsive */
+
+    @media(max-width:900px){
+
+      .hero-container,
+      .grid-2,
+      .grid-3,
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:55px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .profile img{
+        width:280px;
+        height:280px;
+      }
+
+      .certificate-card{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Narmatha R</div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#tools">Tools</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <div>
+        
+
+        <h1>
+          Narmatha
+          <span class="gradient-text">R</span>
+        </h1>
+
+        <p>
+          Computer Science Engineering student passionate about software
+          development, AI, Power BI analytics, and modern web technologies.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="profile">
+        <img src="C:\Users\narma\OneDrive\Desktop\java\profile.png" alt="Narmatha">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section id="about">
+    <div class="container">
+
+      <div class="grid-2">
+
+        <div class="card">
+          <h2 class="section-subtitle">About Me</h2>
+
+          <p>
+            Enthusiastic Computer Science Engineering student interested in
+            software development, AI, analytics, and web technologies.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="section-subtitle">Education</h2>
+
+          <h3>B.E Computer Science and Engineering</h3>
+
+          <p class="purple">
+            Velammal College of Engineering and Technology
+          </p>
+
+          <br>
+
+          <p>2023 - 2027</p>
+          <p>CGPA: 8.74</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills -->
+
+  <section id="skills">
+
+    <div class="container">
+
+      <h2 class="section-title">Skills</h2>
+
+      <div class="skills">
+        <div class="skill-box">Java</div>
+        <div class="skill-box">Python</div>
+        <div class="skill-box">SQL</div>
+        <div class="skill-box">HTML</div>
+        <div class="skill-box">CSS</div>
+        <div class="skill-box">JavaScript</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Tools -->
+
+  <section id="tools">
+
+    <div class="container">
+
+      <h2 class="section-title">Tools & Platforms</h2>
+
+      <div class="grid-3">
+
+        <div class="card">
+          <h3>Power BI</h3>
+        </div>
+
+        <div class="card">
+          <h3>Git & GitHub</h3>
+        </div>
+
+        <div class="card">
+          <h3>Odoo</h3>
+        </div>
+
+        <div class="card">
+          <h3>Firebase</h3>
+        </div>
+
+        <div class="card">
+          <h3>VS Code</h3>
+        </div>
+
+        <div class="card">
+          <h3>Android Studio</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Projects -->
+
+  <section id="projects">
+
+    <div class="container">
+
+      <h2 class="section-title">Projects</h2>
+
+      <div class="grid-3">
+
+        <div class="card">
+          <h3>MetaDashboard</h3>
+
+          <p>
+            An interactive Power BI dashboard for visualizing metadata insights and analytics.
+          </p>
+
+          <br>
+
+          <p class="purple">Power BI</p>
+        </div>
+
+        <div class="card">
+          <h3>SeedSmart Application</h3>
+
+          <p>
+            Android application for crop recommendation using machine learning.
+          </p>
+
+          <br>
+
+          <p class="purple">Android • Firebase • SQLite</p>
+        </div>
+
+        <div class="card">
+          <h3>Smart Water Level Monitoring System</h3>
+
+          <p>
+            Arduino-based smart monitoring system using ultrasonic sensors.
+          </p>
+
+          <br>
+
+          <p class="purple">Arduino • Embedded Systems</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Certifications -->
+
+  <section id="certifications">
+
+    <div class="container">
+
+      <h2 class="section-title">Certifications</h2>
+
+      <div class="grid-2">
+
+        <div class="card certificate-card">
+          <div>
+            <h3>NPTEL - Cloud Computing</h3>
+          </div>
+
+          <a href="certificate1.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>Microsoft Power BI</h3>
+          </div>
+
+          <a href="certificate2.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>Cisco - Exploring IoT</h3>
+          </div>
+
+          <a href="certificate3.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>KNIME - Basic Proficiency</h3>
+          </div>
+
+          <a href="certificate4.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+        <div class="card certificate-card">
+          <div>
+            <h3>Infosys - Database Management system  </h3>
+          </div>
+
+          <a href="certificate5.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+        <div class="card certificate-card">
+          <div>
+            <h3>Programming using java</h3>
+          </div>
+
+          <a href="certificate6.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+        <div class="card certificate-card">
+          <div>
+            <h3>Board Infinity - Data Science</h3>
+          </div>
+
+          <a href="certificate7.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section id="contact" class="contact">
+
+    <div class="container">
+
+      <h2 class="section-title">Let's Connect</h2>
+
+      <div class="contact-grid">
+
+        <div class="card">
+          <h3>Email</h3>
+          
+
+  <a 
+    href="mailto:narmatharcse@gmail.com"
+    style="color:#c084fc;"
+  >
+    narmatharcse@gmail.com
+  </a>
+
+          
+        </div>
+
+        <div class="card">
+  <h3>LinkedIn</h3>
+
+  <a 
+    href="https://www.linkedin.com/in/narmatha-r-b816b42a2?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
+    target="_blank"
+    style="color:#c084fc;"
+  >
+    linkedin.com/in/Narmatha R
+  </a>
+</div>
+
+        <div class="card">
+          <h3>GitHub</h3>
+            <a 
+    href="https://github.com/R-Narmatha" 
+    target="_blank"
+    style="color:#c084fc;"
+  >
+    github.com/Narmatha R
+  </a>
+
+          
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
